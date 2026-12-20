@@ -13,7 +13,7 @@ Funktionen
 - Einstellungen werden in config/ayriclient.properties gespeichert
 - Namen aendern: AyriClient.java (CLIENT_NAME, GUI_TITLE)
 
-Jar bauen (Java 21 noetig)
+Jar bauen (JDK 25 fuer Gradle noetig; die Jar laeuft mit Java 21)
   Windows:    gradlew.bat build
   Linux/Mac:  ./gradlew build
 Die fertige Jar liegt danach in build/libs/ayri-client-1.0.0.jar

@@ -1,6 +1,7 @@
 # Ayri Client
 
-The complete Fabric client source is in `ayri/`. Build it with Java 21:
+The complete Fabric client source is in `ayri/`. Build it with JDK 25; the
+generated JAR targets Java 21:
 
 ```sh
 cd ayri
