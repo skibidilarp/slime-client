@@ -211,7 +211,7 @@ public final class ModuleManager {
 
 		// ---------------- Base Finding ----------------
 		MODULES.add(new Module("Storage ESP", "Markiert Truhen, Fässer und Shulkerboxen",
-			Module.Category.BASE_FINDING, false));
+			Module.Category.BASE_FINDING, false) {});
 
 		// ---------------- Player ----------------
 		MODULES.add(new Module("Auto-Sprint", "Sprintet automatisch beim Vorwaertslaufen", Module.Category.PLAYER, false) {
