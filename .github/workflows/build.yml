@@ -12,13 +12,11 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: 9.2.1
-      - run: |
-          mkdir source
-          unzip -q slime-client.zip -d source
-          gradle -p source/slime-client build
+      - name: Build Ayri Client
+        run: |
+          chmod +x ayri/gradlew
+          ./ayri/gradlew -p ayri build
       - uses: actions/upload-artifact@v4
         with:
           name: ayri-client-jar
-          path: source/slime-client/build/libs/ayri-client-1.0.0.jar
+          path: ayri/build/libs/ayri-client-1.0.0.jar
