@@ -1,13 +1,10 @@
-name: Build Slime Client
+name: Build Ayri Client
 on:
   push:
   workflow_dispatch:
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: slime-client
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
@@ -17,8 +14,11 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 9.2.1
-      - run: gradle build
+      - run: |
+          mkdir source
+          unzip -q slime-client.zip -d source
+          gradle -p source/slime-client build
       - uses: actions/upload-artifact@v4
         with:
-          name: slimeclient-jar
-          path: slime-client/build/libs/*.ja
+          name: ayri-client-jar
+          path: source/slime-client/build/libs/ayri-client-1.0.0.jar
