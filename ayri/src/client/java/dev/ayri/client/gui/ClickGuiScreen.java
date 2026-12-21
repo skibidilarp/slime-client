@@ -213,7 +213,7 @@ public class ClickGuiScreen extends Screen {
 			g.drawString(this.font, hint, x, gridBottom() + 9, TEXT_DIM, false);
 		}
 		if (selected == Module.Category.VISUALS) {
-			renderPalette(g, mouseX, accent, accentBright);
+			renderPalette(g, mouseX, mouseY, accent, accentBright);
 		}
 		g.drawString(this.font, "RIGHT SHIFT  /  ESC", x, y + panelHeight() - 18, 0xFF69768B, false);
 		g.drawString(this.font, "AYRI CLIENT", right - this.font.width("AYRI CLIENT"), y + panelHeight() - 18,
@@ -287,7 +287,7 @@ public class ClickGuiScreen extends Screen {
 		Draw.rounded(g, knobX, sy + 2, 10, 10, 0xFFEAF0FA);
 	}
 
-	private void renderPalette(GuiGraphics g, int mouseX, int accent, int accentBright) {
+	private void renderPalette(GuiGraphics g, int mouseX, int mouseY, int accent, int accentBright) {
 		int x = contentX();
 		int y = paletteY();
 		g.drawString(this.font, "ACCENT COLOR", x, y, 0xFF8794AA, false);
